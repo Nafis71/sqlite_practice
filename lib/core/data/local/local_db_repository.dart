@@ -28,7 +28,7 @@ class LocalDBRepository {
       db.execute(
         "create table $noteTableName (s_no integer primary key autoincrement,title,description)",
       );
-    }, version: 1);
+    }, version: 2);
   }
 
   Future<bool> addNote(
