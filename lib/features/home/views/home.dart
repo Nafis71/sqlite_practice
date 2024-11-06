@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sqlite_practice/features/state_holders/home_state.dart';
+import 'package:sqlite_practice/features/home/state_holders/home_state.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
