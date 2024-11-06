@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
+import 'package:sqlite_practice/app/initial_binding.dart';
 import 'package:sqlite_practice/features/home/home.dart';
 
 class App extends StatelessWidget {
@@ -7,8 +8,9 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  const GetMaterialApp(
-      home: Home(),
+    return  GetMaterialApp(
+      initialBinding: InitialBinding(),
+      home: const Home(),
     );
   }
 }

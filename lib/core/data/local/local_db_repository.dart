@@ -44,7 +44,7 @@ class LocalDBRepository {
     return rowsAffected > 0;
   }
 
-  Future<List<Map<String, dynamic>>> getAllNotes()async{
+  Future<List<Map<String, dynamic>>> getAllNotes(String tableName)async{
     Database db = await getDB();
     return await db.query(noteTableName);
   }
