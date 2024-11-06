@@ -11,7 +11,7 @@ class LocalDBRepository {
 
   factory LocalDBRepository() => _instance ??= LocalDBRepository._();
 
-  static const String noteTableName = "note";
+  final String noteTableName = "note";
 
   Database? localDB;
 
@@ -31,21 +31,20 @@ class LocalDBRepository {
     }, version: 2);
   }
 
-  Future<bool> addNote(
-      {required String title, required String description}) async {
+  Future<bool> write({
+    required String tableName,
+    required Map<String, dynamic> jsonData,
+  }) async {
     Database db = await getDB();
     int rowsAffected = await db.insert(
-      noteTableName,
-      {
-        "title": title,
-        "description": description,
-      },
+      tableName,
+      jsonData,
     );
     return rowsAffected > 0;
   }
 
-  Future<List<Map<String, dynamic>>> getAllNotes(String tableName)async{
+  Future<List<Map<String, dynamic>>> readAll(String tableName) async {
     Database db = await getDB();
-    return await db.query(noteTableName);
+    return await db.query(tableName);
   }
 }
