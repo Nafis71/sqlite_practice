@@ -16,6 +16,7 @@ class HomeState extends GetxController {
     bool responseStatus = false;
     List<Map<String,dynamic>> jsonList = await _localDBRepository.readAll(
       _localDBRepository.noteTableName,
+      //new push
     );
     if (jsonList.isNotEmpty) {
       for(Map<String,dynamic> json in jsonList){
