@@ -14,16 +14,35 @@ class HomeState extends GetxController {
 
   Future<bool> readAllNotes() async {
     bool responseStatus = false;
-    List<Map<String,dynamic>> jsonList = await _localDBRepository.readAll(
+    List<Map<String, dynamic>> jsonList = await _localDBRepository.readAll(
       _localDBRepository.noteTableName,
       //new push
     );
     if (jsonList.isNotEmpty) {
-      for(Map<String,dynamic> json in jsonList){
+      for (Map<String, dynamic> json in jsonList) {
         _noteList.add(NotesModel.fromJson(json));
       }
       update();
       responseStatus = true;
+    }
+    return responseStatus;
+  }
+
+  Future<bool> addTask(
+      {required String title, required String description}) async {
+    bool responseStatus = false;
+    Map<String, dynamic> taskData = {
+      "title": title,
+      "description": description,
+    };
+    responseStatus = await _localDBRepository.write(
+      tableName: _localDBRepository.noteTableName,
+      jsonData: taskData,
+    );
+    if(responseStatus){
+      NotesModel notesModel = NotesModel(title, description);
+      noteList.add(notesModel);
+      update();
     }
     return responseStatus;
   }

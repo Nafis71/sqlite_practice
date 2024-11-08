@@ -32,12 +32,13 @@ class _HomeState extends State<Home> {
         }
         return ListView.separated(
           itemBuilder: (context, index) {
-            return Container(
-              width: size.width * 0.9,
-              height: 120,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade100
+            return ListTile(
+              leading: CircleAvatar(
+                backgroundColor: Colors.grey.shade100,
+                child: Text("${index + 1}"),
               ),
+              title: Text(homeState.noteList[index].title.toString()),
+              subtitle: Text(homeState.noteList[index].description.toString()),
             );
           },
           separatorBuilder: (BuildContext context, int index) {
@@ -45,13 +46,27 @@ class _HomeState extends State<Home> {
               height: 10,
             );
           },
-          itemCount: 3,
+          itemCount: homeState.noteList.length,
         );
       }),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () => addTask(),
         child: const Icon(Icons.add),
       ),
     );
+  }
+
+  Future<void> addTask() async {
+    bool status = await Get.find<HomeState>().addTask(
+      title: "Personal Task",
+      description: "Do what you love",
+    );
+    if (status && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Task Created"),
+        ),
+      );
+    }
   }
 }
